@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Sync Setup · Illini Solar Car</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:40px 20px;background:#f6f7fb;color:#162033;font:16px/1.6 system-ui,sans-serif}main{max-width:620px;margin:7vh auto;background:#fff;padding:32px;border:1px solid #e7eaf0;border-radius:18px}small{color:#6f7c91}h1{font-size:25px;line-height:1.3;margin:12px 0 20px}button{background:#101f38;color:white;border:0;border-radius:9px;padding:12px 18px;font:inherit;cursor:pointer}button:disabled{opacity:.6}input{width:100%;padding:12px;border:1px solid #d1d7e2;border-radius:8px;font:14px monospace}label{display:block;margin:18px 0 6px}.note{color:#6f7c91;font-size:14px}.status{padding:12px;background:#fff0e8;border-radius:9px}code{background:#f0f3f8;padding:2px 6px;border-radius:4px}
+</style></head>
+<body><main><small>ILLINI SOLAR CAR · OWNER ONLY</small><h1>Google Sheets Sync Setup</h1>
+<p>Store credentials only in Apps Script Properties.</p>
+<button type="button" id="copy" data-copy="sync">Copy sync secret</button>
+<button type="button" data-copy="access">Copy site access token</button>
+<h2>Update the sync script</h2><ol><li>Download the script below and open Google Sheets → Extensions → Apps Script.</li><li>Replace the entire existing <code>RecordedDashboard.gs</code> file and save.</li><li>Run <code>syncRecordedDashboard</code> using the account with access to both source spreadsheets.</li><li>Refresh the dashboard after synchronization succeeds.</li></ol>
+<p><a href="/records-import.gs" download="RecordedDashboard.gs">Download RecordedDashboard.gs</a></p>
+<p class="note">Keep the existing Script Properties: <code>DASHBOARD_SYNC_URL</code>, <code>DASHBOARD_SYNC_SECRET</code>, and <code>DASHBOARD_SITE_ACCESS_TOKEN</code>.</p>
+<p id="status" class="status" role="status" aria-live="polite">Choose a credential to copy.</p>
+<div id="fallback" hidden><label for="key">Copy this credential manually:</label><input id="key" type="password" readonly autocomplete="off"><button type="button" id="select">Show and select</button></div>
+</main><script src="/sync-setup.js"></script></body></html>
